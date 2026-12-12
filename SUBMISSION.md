@@ -31,8 +31,8 @@ Deployed and demo-verified on Studio Next (chain 61999):
   validators' reasoning stored in the bounty record.
 
 Link:
-https://explorer-studio.genlayer.com/address/0x8A8A95635E13b4F619E9dF770C183563C3D3FE4f
-(add the GitHub repo link here once the repo is pushed)
+https://github.com/joker31313131/proofboard
+Contract: https://explorer-studio.genlayer.com/address/0x8A8A95635E13b4F619E9dF770C183563C3D3FE4f
 
 Tx Hash:
 0x6e23ac7ecc778909968687d80c9362804ba7d8b57826f36940944acfff938459
