@@ -21,6 +21,11 @@ class ProofBoard(gl.contract.Contract):
     block and asks the validators' LLMs whether the evidence actually
     satisfies the criteria. The verdict, score and reasoning are stored
     on-chain only after validator consensus (Equivalence Principle).
+    Consensus is threshold-bound: every validator independently derives
+    accepted = verdict and score >= min_score, and consensus requires an
+    identical accepted decision, identical verdict, the same side of the
+    min_score threshold, and scores within 15 points. Opposite outcomes
+    (e.g. leader 70 vs validator 69 at min_score 70) can never be stored.
 
     Lifecycle:
         open -> submitted -> judged -> accepted / rejected
@@ -93,6 +98,7 @@ class ProofBoard(gl.contract.Contract):
                 "appeal_argument": "",
                 "score": 0,
                 "verdict": False,
+                "accepted": False,
                 "reason": "",
             },
         )
@@ -132,6 +138,7 @@ class ProofBoard(gl.contract.Contract):
         evidence_url = bounty["evidence_url"]
         summary = bounty["summary"]
         appeal_argument = bounty["appeal_argument"]
+        min_score = int(bounty["min_score"])
 
         def evaluate() -> typing.Any:
             page = gl.nondet.web.render(evidence_url, mode="text")
@@ -171,24 +178,57 @@ not show.
             raw = gl.nondet.exec_prompt(task)
             raw = raw.replace("```json", "").replace("```", "")
             print(raw)
-            return json.loads(raw)
+            parsed = json.loads(raw)
+            score = int(parsed["score"])
+            if score < 0:
+                score = 0
+            if score > 100:
+                score = 100
+            verdict = bool(parsed["verdict"])
+            # Final acceptance is derived deterministically from the
+            # immutable min_score, inside the nondet block, so every
+            # validator computes the same decision field to compare.
+            return {
+                "score": score,
+                "verdict": verdict,
+                "accepted": verdict and score >= min_score,
+                "reason": str(parsed["reason"])[:500],
+            }
 
-        result = gl.eq_principle.prompt_comparative(
-            evaluate,
-            "The verdict value must match, and the score values must be "
-            "within 15 points of each other",
-        )
+        def validator_fn(leaders_res: gl.vm.Result) -> bool:
+            # Threshold-bound consensus: a validator reruns the whole
+            # evaluation itself and agrees ONLY if the final acceptance
+            # decision, the verdict, and the side of the min_score
+            # threshold are all identical, with scores within 15 points.
+            # At min_score 70 a leader score of 70 (accepted) and a
+            # validator score of 69 (rejected) therefore never reach
+            # consensus, in either direction, so opposite outcomes can
+            # never be stored.
+            if not isinstance(leaders_res, gl.vm.Return):
+                return False
+            leader = leaders_res.calldata
+            own = evaluate()
+            if bool(leader["accepted"]) != bool(own["accepted"]):
+                return False
+            if bool(leader["verdict"]) != bool(own["verdict"]):
+                return False
+            if (int(leader["score"]) >= min_score) != (
+                int(own["score"]) >= min_score
+            ):
+                return False
+            if abs(int(leader["score"]) - int(own["score"])) > 15:
+                return False
+            return True
+
+        result = gl.vm.run_nondet(evaluate, validator_fn)
 
         score = int(result["score"])
-        if score < 0:
-            score = 0
-        if score > 100:
-            score = 100
         verdict = bool(result["verdict"])
-        accepted = verdict and score >= bounty["min_score"]
+        accepted = bool(result["accepted"])
 
         bounty["score"] = score
         bounty["verdict"] = verdict
+        bounty["accepted"] = accepted
         bounty["reason"] = str(result["reason"])[:500]
         bounty["status"] = "accepted" if accepted else "rejected"
         self._save(bounty_id, bounty)

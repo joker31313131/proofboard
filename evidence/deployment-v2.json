@@ -1,0 +1,61 @@
+{
+  "network": "Studio Next (studionet, chain 61999)",
+  "contract": "0x2c54A34c28b5f07Ce82B0F7E54F442C2Dee7c746",
+  "deploy_tx": "0x8d4fb1f41a5e1799c18aafe990ef798d2909d671b19b468edca859d2017424b0",
+  "poster": "0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE",
+  "hunter": "0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D",
+  "log": [
+    "poster (hot wallet): 0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE",
+    "hunter (genlayer wallet): 0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D",
+    "chain: studionet id=61999",
+    "balance 0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE: 99763196750007648 wei",
+    "fund 0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE: HTTP 200 {\"funded\":true}",
+    "balance after fund 0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE: 1099763196750007648 wei",
+    "balance 0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D: 999920961499999177 wei",
+    "deploy tx: 0x8d4fb1f41a5e1799c18aafe990ef798d2909d671b19b468edca859d2017424b0",
+    "deploy status: 5 execution: FINISHED_WITH_RETURN",
+    "contract address: 0x2c54A34c28b5f07Ce82B0F7E54F442C2Dee7c746",
+    "create_bounty tx: 0xb7e49349b22c289d2907025d3936946587e24b23f31bc4743086b39d4dd849c9",
+    "create_bounty status: 5 execution: FINISHED_WITH_RETURN",
+    "submit_evidence tx: 0xb51ed212aa4d4905ea44972d268ac33cac513530f94640b131543c75ecb546a9",
+    "submit_evidence status: 5 execution: FINISHED_WITH_RETURN",
+    "judge tx: 0xec28fe986e8ba836c0a51b5a256c50b2cf32b4206919bff371b6d84ce9d7863a",
+    "judge status: 5 execution: FINISHED_WITH_RETURN",
+    "get_board: {\"board_name\":\"ProofBoard by Joker31\",\"bounties_created\":1,\"owner\":\"0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE\",\"total_judged\":1}",
+    "get_bounty(1): {\"id\": 1, \"title\": \"Document GenLayer prediction market resolution\", \"criteria\": \"The evidence page must be official GenLayer documentation, must describe a Prediction Market Intelligent Contract, and must mention the Equivalence Principle and resolving a football game outcome.\", \"min_score\": 70, \"poster\": \"0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE\", \"status\": \"accepted\", \"hunter\": \"0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D\", \"evidence_url\": \"https://docs.genlayer.com/developers/intelligent-contracts/examples/prediction\", \"summary\": \"Official GenLayer docs page for the Prediction Market contract example. It explains resolving a football game outcome with web data and the Equivalence Principle, which matches every acceptance criterion.\", \"appeals\": 0, \"appeal_argument\": \"\", \"score\": 100, \"verdict\": true, \"accepted\": true, \"reason\": \"The page is official GenLayer documentation titled 'Football Prediction Market' and describes a Prediction Market Intelligent Contract that resolves a football game outcome using web data and the Equivalence Principle.\"}",
+    "get_hunter_stats: {\"accepted\":1,\"hunter\":\"0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D\",\"score_total\":100,\"submitted\":1}"
+  ],
+  "create_bounty_tx": "0xb7e49349b22c289d2907025d3936946587e24b23f31bc4743086b39d4dd849c9",
+  "submit_evidence_tx": "0xb51ed212aa4d4905ea44972d268ac33cac513530f94640b131543c75ecb546a9",
+  "judge_tx": "0xec28fe986e8ba836c0a51b5a256c50b2cf32b4206919bff371b6d84ce9d7863a",
+  "board": {
+    "board_name": "ProofBoard by Joker31",
+    "bounties_created": 1,
+    "owner": "0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE",
+    "total_judged": 1
+  },
+  "bounty_1": {
+    "id": 1,
+    "title": "Document GenLayer prediction market resolution",
+    "criteria": "The evidence page must be official GenLayer documentation, must describe a Prediction Market Intelligent Contract, and must mention the Equivalence Principle and resolving a football game outcome.",
+    "min_score": 70,
+    "poster": "0xD33B95D1D3fc37eC9C843d5b6D0D00cACE9617AE",
+    "status": "accepted",
+    "hunter": "0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D",
+    "evidence_url": "https://docs.genlayer.com/developers/intelligent-contracts/examples/prediction",
+    "summary": "Official GenLayer docs page for the Prediction Market contract example. It explains resolving a football game outcome with web data and the Equivalence Principle, which matches every acceptance criterion.",
+    "appeals": 0,
+    "appeal_argument": "",
+    "score": 100,
+    "verdict": true,
+    "accepted": true,
+    "reason": "The page is official GenLayer documentation titled 'Football Prediction Market' and describes a Prediction Market Intelligent Contract that resolves a football game outcome using web data and the Equivalence Principle."
+  },
+  "hunter_stats": {
+    "accepted": 1,
+    "hunter": "0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D",
+    "score_total": 100,
+    "submitted": 1
+  },
+  "explorer": "https://explorer-studio.genlayer.com/address/0x2c54A34c28b5f07Ce82B0F7E54F442C2Dee7c746"
+}
