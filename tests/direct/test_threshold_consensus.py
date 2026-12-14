@@ -12,8 +12,11 @@ EVIDENCE = "https://example.com/evidence-page"
 
 
 def llm_json(obj) -> str:
-    # The raw text the model would return.
-    return json.dumps(obj)
+    # The raw text the model would return. It is wrapped in a fenced block
+    # on purpose: the contract strips fences before json.loads, and keeping
+    # the mock a plain string stops the test harness from pre-decoding it
+    # into a dict (which exec_prompt in text mode rejects).
+    return "```json\n" + json.dumps(obj) + "\n```"
 
 
 def mock_eval(direct_vm, score, verdict):
